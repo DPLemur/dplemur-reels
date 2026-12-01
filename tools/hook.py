@@ -2,10 +2,11 @@
 """Пересобирает начало рилса: быстрый хук «What if nature were your designer?».
 
 Таймлайн нового начала:
-  0.00–1.30  чистый кадр героя (без текста)
-  1.30–3.55  крючок (HOOKS), последнее слово оформлено в стиле героя (STYLES), под ним — кружки палитры
-  3.55–3.75  текст гаснет
-  дальше     исходное видео с 3.75 с (подписи палитры → Wear/Style/Live → карточка)
+  0.00–2.30  крючок (HOOKS) виден с первого кадра, последнее слово оформлено в стиле героя (STYLES),
+             под ним — кружки палитры (выпрыгивают по очереди в первые ~0.5 с)
+  2.30–2.50  текст гаснет
+  2.50–4.20  подписи палитры (исходник 3.75–8.0 с), ускорены в 2.5 раза
+  дальше     исходное видео с 8.0 с (Wear/Style/Live → карточка), рилс ~18.2 с
   последние 0.5 с — плавный переход в первый кадр (закольцовка)
 
 Ещё делает обложку covers/<id>.jpg (вариант Б): герой + «colour palette» + имя героя в его стиле + кружки палитры.
@@ -24,7 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = "/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf"
 W, H, FPS = 1080, 1920, 30
 CUT = 3.75            # с какой секунды исходника продолжаем
-T_IMG, T_IN, T_HOLD_END, T_OUT = 1.3, 0.3, 3.55, 0.2  # с 28.11: первый кадр дольше (+1 с), рилс ровно 22 с
+T_IMG, T_IN, T_HOLD_END, T_OUT = -0.3, 0.3, 2.3, 0.2  # с 01.12: текст с кадра 0 (T_IMG<0 — уже проявлен)
+LABELS_END, LABELS_SPEED = 8.0, 2.5  # подписи палитры CUT..LABELS_END ускоряем (4.25 с -> 1.7 с)
 SRC_REF = os.environ.get("SRC_REF", "8f1a5f0")  # коммит с исходными видео (до замены музыки)
 
 # Стиль слова «designer?» для каждого героя.
@@ -359,7 +361,7 @@ def build(vid_id, tmp):
     for fr in render_frames(vid_id, bg):
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
-    total = T_HOLD_END + T_OUT + (22.0 - CUT)
+    total = T_HOLD_END + T_OUT + (LABELS_END - CUT) / LABELS_SPEED + (22.0 - LABELS_END)
     loop = 0.5
     out = os.path.join(ROOT, "videos", f"{vid_id}.mp4")
     subprocess.run([
@@ -367,7 +369,9 @@ def build(vid_id, tmp):
         "-loop", "1", "-t", str(loop + 0.2), "-framerate", str(FPS), "-i", bgp,
         "-filter_complex",
         f"[0:v]settb=1/{FPS},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p[a];"
-        f"[1:v]fps={FPS},setpts=PTS-STARTPTS,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0,settb=1/{FPS}[m];"
+        f"[1:v]trim=0:{LABELS_END - CUT},setpts=(PTS-STARTPTS)/{LABELS_SPEED},fps={FPS},format=yuv420p,settb=1/{FPS}[l];"
+        f"[1:v]trim={LABELS_END - CUT},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p,settb=1/{FPS}[b];"
+        f"[a][l][b]concat=n=3:v=1:a=0,settb=1/{FPS}[m];"
         f"[3:v]fps={FPS},format=yuv420p,settb=1/{FPS}[still];"
         f"[m][still]xfade=transition=fade:duration={loop}:offset={total - loop}[v];"
         f"[2:a]atrim=0:{total},afade=t=out:st={total - 1}:d=1[au]",
@@ -384,7 +388,7 @@ if __name__ == "__main__":
         vid, out = sys.argv[2], sys.argv[3]
         _, _, bg = hero_frame(vid, tmp)
         for i, fr in enumerate(render_frames(vid, bg)):
-            if i == int(3.0 * FPS):
+            if i == int(1.5 * FPS):
                 fr.save(out)
                 break
         sys.exit()
