@@ -59,6 +59,8 @@ STYLES = {
                         stroke=("#4A2C10", 5), shadow=True),
     "dunes":       dict(fill=("gradient", ["#F8D3A4", "#E8975A", "#C0602E"]), ripples="#9A4520",
                         stroke=("#4A2412", 4), shadow=True),
+    "kingfisher":  dict(fill=("gradient", ["#7FDBFF", "#07A1E4", "#05679E"]), shine=True,
+                        stroke=("#DE6711", 4), shadow=True),
 }
 
 
@@ -107,6 +109,7 @@ HOOKS = {
     "riceterraces": ("Your next palette", "is hiding in", "rice terraces"),
     "bluelaceagate": ("Your next palette", "is hiding in an", "agate"),
     "sunflower": ("This outfit was", "styled by a", "sunflower"),
+    "kingfisher": ("Steal the colours", "of a", "kingfisher"),
 }
 
 
@@ -338,6 +341,12 @@ def make_cover(vid_id, bg):
 
 def src_video(vid_id, tmp):
     path = os.path.join(tmp, f"src_{vid_id}.mp4")
+    if os.path.isdir(os.path.join(ROOT, "src", vid_id)):  # новые рилсы: исходник собирается из фото (tools/base.py)
+        if not os.path.exists(path):
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import base
+            base.build(vid_id, path)
+        return path
     with open(path, "wb") as fh:
         subprocess.run(["git", "-C", ROOT, "show", f"{SRC_REF}:videos/{vid_id}.mp4"], stdout=fh, check=True)
     return path
