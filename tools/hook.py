@@ -61,6 +61,18 @@ STYLES = {
                         stroke=("#4A2412", 4), shadow=True),
     "kingfisher":  dict(fill=("gradient", ["#7FDBFF", "#07A1E4", "#05679E"]), shine=True,
                         stroke=("#DE6711", 4), shadow=True),
+    "fig": dict(fill=("gradient", ["#F4A3AE", "#D94A5C", "#A3253A"]), speckles="#E5AC74",
+                        stroke=("#3B1F3A", 5), shadow=True),
+    "opal": dict(fill=("hgradient", ["#2EC4B6", "#1E6FD9", "#6BCB4F", "#F08A24", "#2EC4B6"]),
+                        glow=("#7FDBFF", 16, 1), stroke=("#14161A", 4)),
+    "rowan": dict(fill=("gradient", ["#F26A3E", "#D3361E", "#A9220F"]), sparkle=True, shine=True,
+                        stroke=("#F2F5F7", 4), shadow=True),
+    "glacier": dict(fill=("gradient", ["#E6F7FF", "#5FC9E0", "#2A7FC4", "#123E7A"]),
+                        glow=("#BFEFFF", 16, 1), stroke=("#0B2347", 4)),
+    "poinsettia": dict(fill=("gradient", ["#F2445A", "#C8102E", "#8E0F1E"]), shine=True,
+                        stroke=("#1F4D2B", 5), shadow=True, q="#D4B02A"),
+    "rainboweucalyptus": dict(fill=("hgradient", ["#ADB23C", "#E17B29", "#B0463C", "#6B4E7A", "#8FA3B0"]),
+                        stroke=("#1E1418", 5), shadow=True),
 }
 
 
@@ -110,6 +122,10 @@ HOOKS = {
     "bluelaceagate": ("Your next palette", "is hiding in an", "agate"),
     "sunflower": ("This outfit was", "styled by a", "sunflower"),
     "kingfisher": ("Steal the colours", "of a", "kingfisher"),
+    "opal": ("Your next palette", "is hiding in an", "opal"),
+    "rowan": ("This outfit was", "styled by", "rowan berries"),
+    "glacier": ("Steal the colours", "of a", "glacier"),
+    "rainboweucalyptus": ("Your next palette", "is hiding in", "tree bark"),
 }
 
 
