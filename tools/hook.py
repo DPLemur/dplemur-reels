@@ -73,6 +73,13 @@ STYLES = {
                         stroke=("#1F4D2B", 5), shadow=True, q="#D4B02A"),
     "rainboweucalyptus": dict(fill=("hgradient", ["#ADB23C", "#E17B29", "#B0463C", "#6B4E7A", "#8FA3B0"]),
                         stroke=("#1E1418", 5), shadow=True),
+    "tangerine": dict(fill=("gradient", ["#FFD27F", "#FFA62B", "#F28500"]), shine=True, stroke=("#2F5D2B", 5), shadow=True),
+    "robin": dict(fill=("gradient", ["#F59A5E", "#E2692B", "#B4471A"]), stroke=("#5A4430", 5), shadow=True, q="#8A6A44"),
+    "tourmaline": dict(fill=("gradient", ["#F9B9CE", "#E0457B", "#3A9A5B"]), shine=True, stroke=("#1F5A35", 4), shadow=True),
+    "wintersunset": dict(fill=("gradient", ["#FFE3CF", "#F6A07A", "#E8708A"]), glow=("#FFC2A8", 10, 1), stroke=("#1C2347", 6), shadow=True),
+    "snowyforest": dict(fill=("gradient", ["#4F8A62", "#1F4A33", "#123222"]), sparkle=True, stroke=("#F4F6F8", 4), shadow=True),
+    "amaryllis": dict(fill=("gradient", ["#E8505B", "#C1121F", "#8A0F1A"]), shine=True, stroke=("#3E7A3A", 5), shadow=True, q="#FFD166"),
+    "nacre": dict(fill=("hgradient", ["#F3C9C0", "#C7B7E2", "#9FD3D8", "#E9DDE8", "#F3C9C0"]), stroke=("#2B2733", 6), shadow=True),
 }
 
 
@@ -126,6 +133,11 @@ HOOKS = {
     "rowan": ("This outfit was", "styled by", "rowan berries"),
     "glacier": ("Steal the colours", "of a", "glacier"),
     "rainboweucalyptus": ("Your next palette", "is hiding in", "tree bark"),
+    "tangerine": ("Steal the colours", "of a", "tangerine"),
+    "tourmaline": ("This outfit was", "styled by", "tourmaline"),
+    "wintersunset": ("Your next palette", "is hiding in a", "winter sunset"),
+    "snowyforest": ("Steal the colours", "of a", "snowy forest"),
+    "nacre": ("Your next palette", "is hiding in a", "seashell"),
 }
 
 
