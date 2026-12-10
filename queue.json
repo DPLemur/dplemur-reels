@@ -325,13 +325,13 @@
   {
     "id": "poinsettia",
     "video": "videos/poinsettia.mp4",
-    "caption": "What if nature were your designer? 🎄\n\nPoinsettia red, holly green and candle gold — the red 'petals' are actually leaves; the real flowers are the tiny yellow buds.\n\nWear it, style it, live in it 👕👜🛋\nSave the palette for your next project 🎨\n\nPick one: the outfit, the things or the room? 👇\n\n#poinsettia #holidaystyle #christmasdecor #festivehome #colorpalette #naturepalette #colorinspiration #designinspiration #outfitinspo #interiorinspo",
-    "posted": "2026-12-10T01:09:48+00:00",
-    "media_id": "17926812693450723",
+    "caption": "What if nature were your designer? 🌺\n\nPoinsettia red, holly green and candle gold — the red 'petals' are actually leaves; the real flowers are the tiny yellow buds.\n\nWear it, style it, live in it 👕👜🛋\nSave the palette for your next project 🎨\n\nPick one: the outfit, the things or the room? 👇\n\n#poinsettia #redandgreen #velvetstyle #emeraldhome #colorpalette #naturepalette #colorinspiration #designinspiration #outfitinspo #interiorinspo",
+    "posted": null,
+    "media_id": null,
     "first_comment": "🎨 Poinsettia palette — HEX codes:\n\nPoinsettia Red — #CA1427\nDeep Red — #911018\nHolly Green — #283D2E\nBud Gold — #C59C32\nCandle Glow — #F29930\n\nSave this post so you don't lose them 📌",
     "music": "music/take_the_leap_22s.mp3",
     "cover": "covers/poinsettia.jpg",
-    "comment_posted": true
+    "hold": "Переделать: удалён из Instagram 10.12 (была ёлка). Нужны новые hero/wear/style/live без ёлки, гирлянд, огоньков, венков и подарков"
   },
   {
     "id": "rainboweucalyptus",
@@ -346,14 +346,15 @@
   {
     "id": "tangerine",
     "video": "videos/tangerine.mp4",
-    "caption": "What if nature were your designer? 🍊\n\nTangerine, pulp gold and leaf green — in China tangerines are a New Year gift: their name sounds like the word for luck.\n\nWear it, style it, live in it 👕👜🛋\nSave the palette for your next project 🎨\n\nRate this palette from 1 to 10 👇\n\n#tangerine #winterfruit #familystyle #cozyhome #colorpalette #naturepalette #colorinspiration #designinspiration #outfitinspo #interiorinspo",
+    "caption": "What if nature were your designer? 🍊\n\nTangerine, pulp gold and leaf green — the tangerine is named after Tangier in Morocco, the port it was first shipped from to Europe.\n\nWear it, style it, live in it 👕👜🛋\nSave the palette for your next project 🎨\n\nRate this palette from 1 to 10 👇\n\n#tangerine #winterfruit #familystyle #cozyhome #colorpalette #naturepalette #colorinspiration #designinspiration #outfitinspo #interiorinspo",
     "posted": null,
     "media_id": null,
     "first_comment": "🎨 Tangerine palette — HEX codes:\n\nTangerine — #EF8402\nPeel Orange — #F5A723\nPulp Gold — #EBBE88\nLeaf Green — #33592D\nStem Olive — #72883B\n\nSave this post so you don't lose them 📌",
     "music": "music/here_we_go_22s.mp3",
     "cover": "covers/tangerine.jpg",
-    "holiday": "Китайский Новый год: красный фонарик на кадре Style it, в подписи — «New Year gift»",
-    "holiday_ok": false
+    "holiday": "Красный фонарик к китайскому Новому году на кадре Style it — убрать (подпись уже исправлена)",
+    "holiday_ok": false,
+    "hold": "Перегенерировать style.jpg без фонарика"
   },
   {
     "id": "robin",
